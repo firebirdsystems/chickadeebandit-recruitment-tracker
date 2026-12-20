@@ -42,9 +42,9 @@ CREATE TABLE IF NOT EXISTS app_recruitment_tracker__vote_receipts (
 -- then emptied of its voter-linked rows (the migration contract disallows
 -- removing a table outright) and locked read:"none" via manifest, so the old
 -- voter-to-vote linkage is gone for good.
-INSERT INTO app_recruitment_tracker__ballots (id, prospect_id, vote, created_at)
+INSERT OR IGNORE INTO app_recruitment_tracker__ballots (id, prospect_id, vote, created_at)
   SELECT id, prospect_id, vote, created_at FROM app_recruitment_tracker__votes;
-INSERT INTO app_recruitment_tracker__vote_receipts (prospect_id, member_id, created_at)
+INSERT OR IGNORE INTO app_recruitment_tracker__vote_receipts (prospect_id, member_id, created_at)
   SELECT prospect_id, voter_id, created_at FROM app_recruitment_tracker__votes;
 DELETE FROM app_recruitment_tracker__votes;
 
